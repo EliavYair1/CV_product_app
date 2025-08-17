@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="container">
+                <div class="header__content">
+                    <h1 class="header__title">
+                        <span class="header__icon">📦</span>
+                        Product Manager
+                    </h1>
+                    <button id="add-product-btn" class="btn btn--primary">
+                        <span class="btn__icon">+</span>
+                        Add Product
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+                <div class="filters">
+                    <div class="filters__group">
+                        <input type="text" id="search-input" class="input input--search" placeholder="Search products...">
+                        <select id="category-filter" class="select">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="books">Books</option>
+                            <option value="home">Home & Garden</option>
+                            <option value="sports">Sports</option>
+                        </select>
+                        <select id="status-filter" class="select">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-card__icon">📊</div>
+                        <div class="stat-card__content">
+                            <div class="stat-card__value" id="total-products">0</div>
+                            <div class="stat-card__label">Total Products</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__icon">✅</div>
+                        <div class="stat-card__content">
+                            <div class="stat-card__value" id="active-products">0</div>
+                            <div class="stat-card__label">Active Products</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__icon">💰</div>
+                        <div class="stat-card__content">
+                            <div class="stat-card__value" id="total-value">$0</div>
+                            <div class="stat-card__label">Total Value</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="products">
+                    <div class="products__header">
+                        <h2 class="products__title">Products</h2>
+                        <div class="view-toggle">
+                            <button id="grid-view" class="view-toggle__btn view-toggle__btn--active">Grid</button>
+                            <button id="list-view" class="view-toggle__btn">List</button>
+                        </div>
+                    </div>
+                    <div id="products-container" class="products__grid">
+                        <!-- Products will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title" id="modal-title">Add Product</h3>
+                <button class="modal__close" id="modal-close">&times;</button>
+            </div>
+            <form id="product-form" class="form">
+                <div class="form__group">
+                    <label class="form__label" for="product-name">Product Name</label>
+                    <input type="text" id="product-name" class="form__input" required>
+                </div>
+                <div class="form__group">
+                    <label class="form__label" for="product-description">Description</label>
+                    <textarea id="product-description" class="form__textarea" rows="3"></textarea>
+                </div>
+                <div class="form__row">
+                    <div class="form__group">
+                        <label class="form__label" for="product-price">Price</label>
+                        <input type="number" id="product-price" class="form__input" step="0.01" min="0" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="product-quantity">Quantity</label>
+                        <input type="number" id="product-quantity" class="form__input" min="0" required>
+                    </div>
+                </div>
+                <div class="form__row">
+                    <div class="form__group">
+                        <label class="form__label" for="product-category">Category</label>
+                        <select id="product-category" class="form__select" required>
+                            <option value="">Select Category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="books">Books</option>
+                            <option value="home">Home & Garden</option>
+                            <option value="sports">Sports</option>
+                        </select>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="product-status">Status</label>
+                        <select id="product-status" class="form__select" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form__actions">
+                    <button type="button" class="btn btn--secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn--primary" id="save-btn">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="loading__spinner"></div>
+        <div class="loading__text">Loading...</div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
